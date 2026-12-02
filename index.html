@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Дыра">
+<title>Дыра</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:radial-gradient(circle at 50% 30%,#1a1a2e,#000);color:#fff;font-family:-apple-system,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 12px 20px}
+#mass{font-size:34px;font-weight:800;margin-top:24px}
+#ps{opacity:.7;font-size:14px;margin-bottom:8px}
+#hole{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#000 45%,#2b0a4a 70%,#7a2cff 100%);box-shadow:0 0 40px #7a2cff;margin:16px 0;transition:transform .05s}
+#hole:active{transform:scale(.92)}
+#shop{width:100%;max-width:420px}
+.item{display:flex;justify-content:space-between;align-items:center;background:#ffffff14;border-radius:12px;padding:12px;margin:6px 0}
+.item.off{opacity:.4}
+.item b{display:block}
+.item small{opacity:.7}
+.pop{position:fixed;pointer-events:none;font-weight:800;animation:up .8s forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="mass">0</div>
+<div id="ps">0 в секунду</div>
+<div id="hole"></div>
+<div id="shop"></div>
+<script>
+const names=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc'];
+function fmt(n){if(n<1000)return Math.floor(n)+'';let i=Math.min(Math.floor(Math.log10(n)/3),names.length-1);return (n/Math.pow(1000,i)).toFixed(2)+names[i]}
+const items=[
+{n:'Пылесос',d:'+1 за тык',type:'click',val:1,base:15},
+{n:'Астероиды',d:'+1 в секунду',type:'auto',val:1,base:50},
+{n:'Планеты',d:'+8 в секунду',type:'auto',val:8,base:400},
+{n:'Звёзды',d:'+50 в секунду',type:'auto',val:50,base:3000},
+{n:'Галактики',d:'+400 в секунду',type:'auto',val:400,base:25000},
+{n:'Вселенные',d:'+5000 в секунду',type:'auto',val:5000,base:300000}
+];
+let s=JSON.parse(localStorage.getItem('hole')||'null')||{mass:0,click:1,counts:items.map(()=>0)};
+function cost(i){return Math.floor(items[i].base*Math.pow(1.15,s.counts[i]))}
+function ps(){return items.reduce((a,it,i)=>a+(it.type==='auto'?it.val*s.counts[i]:0),0)}
+function cp(){return s.click+items.reduce((a,it,i)=>a+(it.type==='click'?it.val*s.counts[i]:0),0)-0}
+const shop=document.getElementById('shop');
+function render(){
+ document.getElementById('mass').textContent=fmt(s.mass);
+ document.getElementById('ps').textContent=fmt(ps())+' в секунду';
+ shop.innerHTML='';
+ items.forEach((it,i)=>{
+  const c=cost(i);
+  const div=document.createElement('div');
+  div.className='item'+(s.mass<c?' off':'');
+  div.innerHTML='<div><b>'+it.n+' ('+s.counts[i]+')</b><small>'+it.d+'</small></div><div>'+fmt(c)+'</div>';
+  div.onclick=()=>{if(s.mass>=cost(i)){s.mass-=cost(i);s.counts[i]++;render();save()}};
+  shop.appendChild(div);
+ });
+}
+function save(){localStorage.setItem('hole',JSON.stringify(s))}
+document.getElementById('hole').addEventListener('touchstart',e=>{
+ e.preventDefault();
+ const g=cp();s.mass+=g;
+ const t=e.touches[0];
+ const p=document.createElement('div');p.className='pop';p.textContent='+'+fmt(g);
+ p.style.left=t.clientX-10+'px';p.style.top=t.clientY-30+'px';
+ document.body.appendChild(p);setTimeout(()=>p.remove(),800);
+ if(navigator.vibrate)navigator.vibrate(5);
+ render();
+},{passive:false});
+document.getElementById('hole').addEventListener('click',e=>{if(e.detail===0)return;if('ontouchstart' in window)return;s.mass+=cp();render()});
+setInterval(()=>{s.mass+=ps()/10;render()},100);
+setInterval(save,3000);
+render();
+</script>
+</body>
+</html>
