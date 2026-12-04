@@ -2,326 +2,63 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Дыра">
-<meta name="theme-color" content="#000000">
 <title>Дыра</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{margin:0;padding:0;background:#000;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;width:100%}
-body{color:#e8e6f0;font-family:-apple-system,'SF Pro Display',Arial,sans-serif}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-#app{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 10px)}
-#top{text-align:center;flex:0 0 auto}
-#mass{font-size:40px;font-weight:800;letter-spacing:-1px;text-shadow:0 0 24px #7a2cff88}
-#mass small{font-size:15px;font-weight:600;opacity:.6;margin-left:6px;letter-spacing:0}
-#ps{font-size:13px;opacity:.55;margin-top:2px}
-#stage{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:min(40vh,300px);position:relative}
-#hole{width:min(52vw,210px);height:min(52vw,210px);border-radius:50%;background:radial-gradient(circle,#000 52%,#12031f 66%,#3b0f73 82%,#8a3dff 100%);box-shadow:0 0 50px #7a2cff88,0 0 120px #4a14a066,inset 0 0 40px #000;position:relative;transition:transform .08s ease-out;animation:pulse 4s ease-in-out infinite}
-#hole::before{content:'';position:absolute;inset:-18%;border-radius:50%;border:2px solid #b07bff44;border-top-color:#ffd9a099;animation:spin 6s linear infinite;transform:rotateX(70deg)}
-#hole::after{content:'';position:absolute;inset:-34%;border-radius:50%;border:1px solid #7a2cff33;border-bottom-color:#ff9ad566;animation:spin 11s linear infinite reverse;transform:rotateX(70deg)}
-#hole.tap{transform:scale(.93)}
-@keyframes spin{to{transform:rotateX(70deg) rotateZ(360deg)}}
-@keyframes pulse{50%{box-shadow:0 0 70px #7a2cffaa,0 0 150px #4a14a077,inset 0 0 40px #000}}
-#tabs{display:flex;gap:6px;margin:6px 0;flex:0 0 auto}
-.tab{flex:1;text-align:center;padding:9px 0;border-radius:10px;background:#ffffff0d;font-size:13px;font-weight:600;opacity:.6;position:relative}
-.tab.on{background:#7a2cff44;opacity:1}
-.tab .dot{position:absolute;top:5px;right:10px;width:7px;height:7px;border-radius:50%;background:#ff4d6d;display:none}
-#list{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-.item{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#ffffff12,#ffffff06);border:1px solid #ffffff10;border-radius:14px;padding:12px 14px;margin:6px 0;transition:transform .08s,opacity .2s}
-.item:active{transform:scale(.97)}
-.item.off{opacity:.38}
-.item.maxed{opacity:.5}
-.item b{display:block;font-size:15px}
-.item small{opacity:.6;font-size:12px}
-.item .price{font-weight:700;font-size:15px;text-align:right;white-space:nowrap;margin-left:10px}
-.item .price small{display:block;opacity:.5;font-weight:500}
-.ach{border-color:#ffd9a044}
-.ach.locked{opacity:.35}
-.pop{position:fixed;pointer-events:none;font-weight:800;font-size:20px;z-index:5;text-shadow:0 0 10px #7a2cff;animation:up .9s ease-out forwards}
-@keyframes up{to{transform:translateY(-90px);opacity:0}}
-#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translate(-50%,-120px);background:#1a0b33f0;border:1px solid #ffd9a066;border-radius:14px;padding:10px 18px;z-index:10;transition:transform .45s cubic-bezier(.2,1.2,.4,1);text-align:center;max-width:90%}
-#toast.show{transform:translate(-50%,0)}
-#toast b{display:block;font-size:14px;color:#ffd9a0}
-#toast span{font-size:12px;opacity:.7}
-#event{position:fixed;width:54px;height:54px;border-radius:50%;z-index:6;background:radial-gradient(circle,#fff,#ffd9a0 40%,#ff9ad500 70%);box-shadow:0 0 30px #ffd9a0;display:none}
-#bar{height:3px;background:#ffffff14;border-radius:3px;margin:0 0 6px;overflow:hidden;flex:0 0 auto}
-#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a2cff,#ffd9a0);transition:width .3s}
-#stage-name{text-align:center;font-size:12px;opacity:.5;letter-spacing:2px;text-transform:uppercase;margin:2px 0 4px}
-#menu{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 12px);z-index:4;font-size:18px;opacity:.5;padding:6px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#05030a;color:#e8e4ff;font-family:-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#top{text-align:center;padding:8px 10px 0}
+#mass{font-size:30px;font-weight:700;letter-spacing:.5px}
+#rate{font-size:13px;opacity:.7;margin-top:2px}
+#goal{height:6px;background:#1a1530;border-radius:3px;margin:8px 14px 0;overflow:hidden}
+#goalbar{height:100%;width:0;background:linear-gradient(90deg,#6c3cff,#ff4fd8)}
+#goaltxt{font-size:11px;opacity:.55;margin-top:3px}
+#stage{flex:0 0 38%;position:relative;display:flex;align-items:center;justify-content:center;min-height:170px}
+#hole{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#000 38%,#0a0420 55%,#3a1a8a 70%,#ff4fd8 78%,transparent 80%);box-shadow:0 0 40px #6c3cff88,0 0 90px #ff4fd844;transition:transform .06s;cursor:pointer;animation:spin 14s linear infinite}
+#hole:active{transform:scale(.93)}
+@keyframes spin{to{filter:hue-rotate(360deg)}}
+.float{position:absolute;pointer-events:none;font-weight:700;color:#fff;text-shadow:0 0 8px #ff4fd8;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-80px);opacity:0}}
+#tabs{display:flex;gap:4px;padding:0 8px}
+#tabs button{flex:1;padding:9px 2px;background:#150f28;color:#bdb4ff;border:0;border-radius:8px 8px 0 0;font-size:13px}
+#tabs button.on{background:#2a1d55;color:#fff}
+#list{flex:1;overflow-y:auto;background:#150f28;margin:0 8px 8px;border-radius:0 0 10px 10px;padding:6px;-webkit-overflow-scrolling:touch}
+.item{display:flex;align-items:center;gap:8px;background:#201744;border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.item.dis{opacity:.45}
+.item .t{flex:1;min-width:0}
+.item .n{font-size:14px;font-weight:600}
+.item .d{font-size:11px;opacity:.65}
+.item .c{font-size:12px;color:#ffd36b;text-align:right;white-space:nowrap}
+.item .own{font-size:18px;font-weight:700;min-width:30px;text-align:center}
+.item.ok{outline:1px solid #6c3cff}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#2a1d55;padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+#toast.show{opacity:1}
+#bar{display:flex;gap:6px;padding:0 8px 6px}
+#bar button{flex:1;padding:8px;background:#201744;color:#bdb4ff;border:0;border-radius:8px;font-size:12px}
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<div id="event"></div>
-<div id="toast"><b id="tt"></b><span id="td"></span></div>
-<div id="menu">♪</div>
 <div id="app">
- <div id="top">
-  <div id="mass">0</div>
-  <div id="ps">0 в секунду</div>
- </div>
- <div id="stage-name">Пустота</div>
- <div id="stage"><div id="hole"></div></div>
- <div id="bar"><i id="barfill"></i></div>
- <div id="tabs">
-  <div class="tab on" data-t="0">Добыча</div>
-  <div class="tab" data-t="1">Усиление<span class="dot" id="dot1"></span></div>
-  <div class="tab" data-t="2">Награды</div>
- </div>
- <div id="list"></div>
+  <div id="top">
+    <div id="mass">0</div>
+    <div id="rate">0 / сек</div>
+    <div id="goal"><div id="goalbar"></div></div>
+    <div id="goaltxt">Цель: 1 трлн</div>
+  </div>
+  <div id="stage"><div id="hole"></div></div>
+  <div id="bar">
+    <button id="bprestige">Сингулярность</button>
+    <button id="bmusic">Музыка: выкл</button>
+    <button id="bsave">Сохранить</button>
+  </div>
+  <div id="tabs">
+    <button data-t="b" class="on">Постройки</button>
+    <button data-t="u">Усиления</button>
+    <button data-t="a">Награды</button>
+  </div>
+  <div id="list"></div>
 </div>
-<script>
-// ---------- утилиты ----------
-const SUF=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
-function fmt(n){if(n<1000)return (n<10&&n%1!==0)?n.toFixed(1):Math.floor(n)+'';let i=Math.min(Math.floor(Math.log10(n)/3),SUF.length-1);return (n/Math.pow(1000,i)).toFixed(2)+SUF[i]}
-const $=id=>document.getElementById(id);
-
-// ---------- данные ----------
-const GEN=[
- {n:'Пылесос',d:'+1 за тык',click:1,base:15},
- {n:'Астероиды',d:'добывают массу',ps:1,base:50},
- {n:'Планеты',d:'добывают массу',ps:8,base:400},
- {n:'Звёзды',d:'добывают массу',ps:50,base:3000},
- {n:'Туманности',d:'добывают массу',ps:300,base:20000},
- {n:'Галактики',d:'добывают массу',ps:2000,base:150000},
- {n:'Скопления',d:'добывают массу',ps:15000,base:1200000},
- {n:'Вселенные',d:'добывают массу',ps:120000,base:12000000}
-];
-const UPG=[
- {id:'u1',n:'Сильнее хватка',d:'Тык ×2',cost:500,need:()=>S.gen[0]>=3,fx:'click2'},
- {id:'u2',n:'Горизонт событий',d:'Тык ×2',cost:8000,need:()=>S.gen[0]>=8,fx:'click2'},
- {id:'u3',n:'Аккреционный диск',d:'Астероиды ×2',cost:2500,need:()=>S.gen[1]>=5,fx:'g1'},
- {id:'u4',n:'Гравитационные линзы',d:'Планеты ×2',cost:20000,need:()=>S.gen[2]>=5,fx:'g2'},
- {id:'u5',n:'Сверхмассивность',d:'Звёзды ×2',cost:150000,need:()=>S.gen[3]>=5,fx:'g3'},
- {id:'u6',n:'Квантовый голод',d:'Вся добыча +25%',cost:1000000,need:()=>S.total>=500000,fx:'all'},
- {id:'u7',n:'Тёмная материя',d:'Вся добыча +50%',cost:50000000,need:()=>S.total>=20000000,fx:'all2'},
- {id:'u8',n:'Туманности ×2',d:'Туманности ×2',cost:1200000,need:()=>S.gen[4]>=5,fx:'g4'},
- {id:'u9',n:'Галактики ×2',d:'Галактики ×2',cost:9000000,need:()=>S.gen[5]>=5,fx:'g5'}
-];
-const ACH=[
- {id:'a1',n:'Первый глоток',d:'Набрать 100 массы',ok:()=>S.total>=100},
- {id:'a2',n:'Аппетит просыпается',d:'Набрать 10 000',ok:()=>S.total>=1e4},
- {id:'a3',n:'Мир на ужин',d:'Набрать 1 млн',ok:()=>S.total>=1e6},
- {id:'a4',n:'Звёздный обжора',d:'Набрать 1 млрд',ok:()=>S.total>=1e9},
- {id:'a5',n:'Ненасытный',d:'Набрать 1 трлн',ok:()=>S.total>=1e12},
- {id:'a6',n:'Сотня касаний',d:'Сделать 100 тыков',ok:()=>S.taps>=100},
- {id:'a7',n:'Тысяча касаний',d:'Сделать 1000 тыков',ok:()=>S.taps>=1000},
- {id:'a8',n:'Фабрика',d:'Купить 25 любых построек',ok:()=>S.gen.reduce((a,b)=>a+b,0)>=25},
- {id:'a9',n:'Империя',d:'Купить 100 любых построек',ok:()=>S.gen.reduce((a,b)=>a+b,0)>=100},
- {id:'a10',n:'Звёздный след',d:'Поймать 5 падающих звёзд',ok:()=>S.caught>=5}
-];
-const STAGES=[[0,'Пустота'],[1e3,'Сингулярность'],[1e5,'Звёздная пыль'],[1e7,'Поглотитель'],[1e9,'Хищник галактик'],[1e11,'Пожиратель тьмы'],[1e13,'Конец времён']];
-
-// ---------- состояние ----------
-const DEF=()=>({mass:0,total:0,taps:0,caught:0,gen:GEN.map(()=>0),upg:{},ach:{},last:Date.now(),music:true});
-let S;
-try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem('hole2')||'{}'));if(S.gen.length!==GEN.length)S.gen=GEN.map((_,i)=>S.gen[i]||0)}catch(e){S=DEF()}
-function save(){S.last=Date.now();localStorage.setItem('hole2',JSON.stringify(S))}
-
-// ---------- расчёты ----------
-function mult(i){let m=1;if(S.upg['u'+(i+2)]&&i>=1&&i<=3)m*=2;if(i===4&&S.upg.u8)m*=2;if(i===5&&S.upg.u9)m*=2;if(S.upg.u6)m*=1.25;if(S.upg.u7)m*=1.5;return m}
-function clickPow(){let p=1+S.gen[0]*GEN[0].click;if(S.upg.u1)p*=2;if(S.upg.u2)p*=2;if(S.upg.u6)p*=1.25;if(S.upg.u7)p*=1.5;return p}
-function psTotal(){let t=0;for(let i=1;i<GEN.length;i++)t+=GEN[i].ps*S.gen[i]*mult(i);return t*boost()}
-function cost(i,n=1){let c=0;for(let k=0;k<n;k++)c+=GEN[i].base*Math.pow(1.15,S.gen[i]+k);return Math.floor(c)}
-let boostUntil=0;function boost(){return Date.now()<boostUntil?3:1}
-
-// ---------- звук ----------
-let AC=null,master,musicGain,musicOn=false;
-function initAudio(){
- if(AC)return;
- try{
-  AC=new (window.AudioContext||window.webkitAudioContext)();
-  master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);
-  musicGain=AC.createGain();musicGain.gain.value=0;musicGain.connect(master);
-  startMusic();
- }catch(e){}
-}
-function resumeAudio(){if(AC&&AC.state!=='running')AC.resume()}
-function tone(f,t,d,type='sine',v=.15,when=0,to=null,dest=null){
- if(!AC)return;
- const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+when;
- o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);
- g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+d);
- o.connect(g);g.connect(dest||master);o.start(s);o.stop(s+d+.05);
-}
-function sfxTap(){tone(120+Math.random()*30,0,.18,'sine',.22,0,50);tone(480+Math.random()*60,0,.07,'triangle',.05)}
-function sfxBuy(){tone(440,0,.12,'triangle',.12);tone(660,0,.14,'triangle',.12,.07);tone(880,0,.2,'sine',.1,.14)}
-function sfxNo(){tone(150,0,.15,'sawtooth',.06,0,100)}
-function sfxAch(){[523,659,784,1047].forEach((f,i)=>tone(f,0,.5,'sine',.12,i*.09));tone(262,0,1.2,'triangle',.1)}
-function sfxStar(){tone(1200,0,.4,'sine',.1,0,1800);tone(1800,0,.5,'sine',.07,.05)}
-function sfxStage(){tone(65,0,2.2,'sawtooth',.12,0,40);tone(130,0,2,'sine',.15);tone(196,0,2,'sine',.08,.2)}
-
-// фоновая музыка: тёмный дрон + медленные ноты
-function startMusic(){
- if(!AC||musicOn)return;musicOn=true;
- const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.Q.value=.7;lp.connect(musicGain);
- // дрон
- [55,55.3,82.4,110.2].forEach((f,i)=>{
-  const o=AC.createOscillator(),g=AC.createGain();
-  o.type=i<2?'sawtooth':'sine';o.frequency.value=f;g.gain.value=i<2?.05:.07;
-  const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.05+i*.03;lg.gain.value=i<2?.02:.03;
-  l.connect(lg);lg.connect(g.gain);l.start();
-  o.connect(g);g.connect(lp);o.start();
- });
- const lf=AC.createOscillator(),lfg=AC.createGain();lf.frequency.value=.04;lfg.gain.value=250;lf.connect(lfg);lfg.connect(lp.frequency);lf.start();
- // эхо
- const dl=AC.createDelay(2);dl.delayTime.value=.62;const fb=AC.createGain();fb.gain.value=.5;
- const dg=AC.createGain();dg.gain.value=.55;dl.connect(fb);fb.connect(dl);dl.connect(dg);dg.connect(musicGain);
- // медленные ноты в a-moll
- const sc=[220,261.6,329.6,392,440,523.3,392,329.6];
- let step=0;
- function note(){
-  if(!musicOn)return;
-  if(S.music){
-   const f=sc[Math.floor(Math.random()*sc.length)]*(Math.random()<.25?.5:1);
-   const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
-   o.type='sine';o.frequency.value=f;
-   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.8);g.gain.exponentialRampToValueAtTime(.0001,t+5);
-   o.connect(g);g.connect(lp);g.connect(dl);o.start(t);o.stop(t+5.2);
-  }
-  step++;setTimeout(note,2600+Math.random()*3200);
- }
- note();
- setMusic(S.music);
-}
-function setMusic(on){S.music=on;if(!musicGain)return;musicGain.gain.cancelScheduledValues(AC.currentTime);musicGain.gain.linearRampToValueAtTime(on?.55:0,AC.currentTime+1.5);$('menu').style.opacity=on?.9:.3}
-$('menu').addEventListener('touchstart',e=>{e.stopPropagation();initAudio();resumeAudio();setMusic(!S.music);save()},{passive:true});
-
-// ---------- фон со звёздами ----------
-const cv=$('stars'),cx=cv.getContext('2d');let W,H,stars=[];
-function resize(){const d=window.devicePixelRatio||1;W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;stars=[];for(let i=0;i<130;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.4+.3)*d,s:Math.random()*.4+.05,a:Math.random()})}
-addEventListener('resize',resize);resize();
-let pull=0;
-function draw(){
- cx.clearRect(0,0,W,H);
- const cxp=W/2,cyp=H*.27;
- stars.forEach(s=>{
-  s.a+=.01;s.y+=s.s*.3;if(s.y>H){s.y=0;s.x=Math.random()*W}
-  const dx=cxp-s.x,dy=cyp-s.y,dist=Math.hypot(dx,dy);
-  if(pull>0&&dist>20){s.x+=dx/dist*pull*3;s.y+=dy/dist*pull*3;if(dist<60){s.x=Math.random()*W;s.y=Math.random()*H}}
-  cx.globalAlpha=.35+.45*Math.abs(Math.sin(s.a));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill();
- });
- pull*=.9;
- requestAnimationFrame(draw);
-}
-draw();
-
-// ---------- интерфейс ----------
-let tab=0,buyN=1;
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{tab=+t.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));if(tab===1)$('dot1').style.display='none';render(true)}));
-function stageName(){let n=STAGES[0][1];for(const [v,name] of STAGES)if(S.total>=v)n=name;return n}
-let lastStage=stageName();
-function render(force){
- $('mass').innerHTML=fmt(S.mass);
- const p=psTotal();$('ps').textContent=fmt(p)+' в секунду'+(boost()>1?'  ·  ×3':'');
- const sn=stageName();$('stage-name').textContent=sn;
- if(sn!==lastStage){lastStage=sn;sfxStage();toast('Новая стадия',sn)}
- let next=STAGES.find(s=>s[0]>S.total),prev=[...STAGES].reverse().find(s=>s[0]<=S.total);
- $('barfill').style.width=next?Math.min(100,(S.total-prev[0])/(next[0]-prev[0])*100)+'%':'100%';
- const L=$('list');
- if(tab===0){
-  if(force||!L.dataset.k||L.dataset.k!=='0'){L.innerHTML='';L.dataset.k='0';
-   GEN.forEach((g,i)=>{const d=document.createElement('div');d.className='item';d.id='g'+i;d.addEventListener('click',()=>buy(i));L.appendChild(d)})}
-  GEN.forEach((g,i)=>{
-   const c=cost(i),d=$('g'+i);if(!d)return;
-   const own=S.gen[i];
-   const desc=g.click?'+'+fmt(g.click*(S.upg.u1?2:1)*(S.upg.u2?2:1))+' за тык':'+'+fmt(g.ps*mult(i))+' в секунду';
-   d.className='item'+(S.mass<c?' off':'');
-   d.innerHTML='<div><b>'+g.n+' · '+own+'</b><small>'+desc+'</small></div><div class="price">'+fmt(c)+'</div>';
-  });
- }else if(tab===1){
-  if(force||L.dataset.k!=='1'){L.innerHTML='';L.dataset.k='1'}
-  const av=UPG.filter(u=>!S.upg[u.id]&&u.need());
-  let h='';
-  av.forEach(u=>{h+='<div class="item'+(S.mass<u.cost?' off':'')+'" data-u="'+u.id+'"><div><b>'+u.n+'</b><small>'+u.d+'</small></div><div class="price">'+fmt(u.cost)+'</div></div>'});
-  if(!av.length)h='<div style="text-align:center;opacity:.4;padding:30px">Пока нет улучшений.<br>Покупай постройки — откроются новые.</div>';
-  if(L.dataset.h!==h){L.innerHTML=h;L.dataset.h=h;L.querySelectorAll('[data-u]').forEach(e=>e.addEventListener('click',()=>buyU(e.dataset.u)))}
- }else{
-  if(force||L.dataset.k!=='2'){L.innerHTML='';L.dataset.k='2'}
-  let h='';
-  ACH.forEach(a=>{const ok=S.ach[a.id];h+='<div class="item ach'+(ok?'':' locked')+'"><div><b>'+(ok?a.n:'???')+'</b><small>'+a.d+'</small></div><div class="price">'+(ok?'✓':'')+'</div></div>'});
-  if(L.dataset.h!==h){L.innerHTML=h;L.dataset.h=h}
- }
- // улучшения: метка
- const anyU=UPG.some(u=>!S.upg[u.id]&&u.need()&&S.mass>=u.cost);
- if(anyU&&tab!==1)$('dot1').style.display='block';
-}
-function buy(i){
- const c=cost(i);
- if(S.mass>=c){S.mass-=c;S.gen[i]++;sfxBuy();if(navigator.vibrate)navigator.vibrate(8);render();save()}else sfxNo();
-}
-function buyU(id){
- const u=UPG.find(x=>x.id===id);
- if(S.mass>=u.cost){S.mass-=u.cost;S.upg[id]=1;sfxBuy();render(true);save()}else sfxNo();
-}
-function toast(t,d){
- $('tt').textContent=t;$('td').textContent=d;$('toast').classList.add('show');
- clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2800);
-}
-function checkAch(){
- ACH.forEach(a=>{if(!S.ach[a.id]&&a.ok()){S.ach[a.id]=1;sfxAch();toast('Достижение: '+a.n,a.d);save()}});
-}
-
-// ---------- тык ----------
-const hole=$('hole');
-function tap(x,y){
- initAudio();resumeAudio();
- const g=clickPow()*boost();
- S.mass+=g;S.total+=g;S.taps++;
- sfxTap();pull=1.2;
- if(navigator.vibrate)navigator.vibrate(6);
- hole.classList.add('tap');setTimeout(()=>hole.classList.remove('tap'),70);
- const p=document.createElement('div');p.className='pop';p.textContent='+'+fmt(g);
- p.style.left=(x-14+(Math.random()*30-15))+'px';p.style.top=(y-30)+'px';
- document.body.appendChild(p);setTimeout(()=>p.remove(),900);
- render();
-}
-hole.addEventListener('touchstart',e=>{e.preventDefault();for(const t of e.changedTouches)tap(t.clientX,t.clientY)},{passive:false});
-hole.addEventListener('mousedown',e=>{if('ontouchstart' in window)return;tap(e.clientX,e.clientY)});
-document.addEventListener('touchstart',()=>{initAudio();resumeAudio()},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.suspend();else AC.resume()}});
-
-// ---------- падающая звезда (бонус) ----------
-const ev=$('event');
-function spawnStar(){
- if(document.hidden){setTimeout(spawnStar,20000);return}
- const y=innerHeight*(.2+Math.random()*.4),dir=Math.random()<.5;
- ev.style.display='block';ev.style.top=y+'px';ev.style.left=(dir?-60:innerWidth+10)+'px';ev.style.transition='none';
- requestAnimationFrame(()=>requestAnimationFrame(()=>{ev.style.transition='left 7s linear';ev.style.left=(dir?innerWidth+10:-60)+'px'}));
- clearTimeout(spawnStar.t);spawnStar.t=setTimeout(()=>{ev.style.display='none'},7200);
- setTimeout(spawnStar,45000+Math.random()*45000);
-}
-ev.addEventListener('touchstart',e=>{
- e.preventDefault();e.stopPropagation();
- ev.style.display='none';S.caught++;sfxStar();
- if(Math.random()<.5){const bonus=Math.max(50,psTotal()*60);S.mass+=bonus;S.total+=bonus;toast('Звезда поймана','+'+fmt(bonus)+' массы')}
- else{boostUntil=Date.now()+30000;toast('Звёздный голод','Всё ×3 на 30 секунд')}
- checkAch();render();save();
-},{passive:false});
-setTimeout(spawnStar,25000);
-
-// ---------- игровой цикл ----------
-let lastT=performance.now();
-setInterval(()=>{
- const now=performance.now(),dt=(now-lastT)/1000;lastT=now;
- const g=psTotal()*dt;S.mass+=g;S.total+=g;
- checkAch();render();
-},250);
-setInterval(save,4000);
-addEventListener('pagehide',save);
-
-// ---------- оффлайн-доход ----------
-(function(){
- const away=Math.min((Date.now()-S.last)/1000,8*3600);
- const p=psTotal();
- if(away>60&&p>0){const g=p*away*.5;S.mass+=g;S.total+=g;setTimeout(()=>toast('С возвращением','Пока тебя не было: +'+fmt(g)),600)}
-})();
-
-render(true);
-</script>
-</body>
-</html>
+<div id="toast"></div>
