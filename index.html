@@ -62,3 +62,91 @@ html,body{margin:0;height:100%;background:#05030a;color:#e8e4ff;font-family:-app
   <div id="list"></div>
 </div>
 <div id="toast"></div>
+<script>
+const SAVE_KEY='dyra_v2';
+const GOAL=1e12;
+const COST_GROW=1.15;
+
+const BUILDINGS=[
+ {id:'dust',n:'Пылинка',d:'Космическая пыль падает в дыру',base:15,cps:0.1},
+ {id:'comet',n:'Комета',d:'Ледяные глыбы',base:120,cps:0.8},
+ {id:'moon',n:'Луна',d:'Спутник-обед',base:900,cps:5},
+ {id:'planet',n:'Планета',d:'Целый мир на ужин',base:6500,cps:32},
+ {id:'gasgiant',n:'Газовый гигант',d:'Много газа, много массы',base:48000,cps:190},
+ {id:'star',n:'Звезда',d:'Горячая закуска',base:360000,cps:1100},
+ {id:'binary',n:'Двойная звезда',d:'Две по цене одной',base:2.8e6,cps:6500},
+ {id:'nebula',n:'Туманность',d:'Облако на всасывание',base:2.2e7,cps:40000},
+ {id:'cluster',n:'Звёздное скопление',d:'Сотни звёзд разом',base:1.8e8,cps:250000},
+ {id:'pulsar',n:'Пульсар',d:'Вращается и кормит',base:1.5e9,cps:1.6e6},
+ {id:'magnetar',n:'Магнетар',d:'Магнитный пылесос',base:1.3e10,cps:1.05e7},
+ {id:'quasar',n:'Квазар',d:'Яркий канал подачи',base:1.2e11,cps:7e7},
+ {id:'galaxy',n:'Галактика',d:'Сто миллиардов звёзд',base:1.1e12,cps:4.8e8},
+ {id:'supercl',n:'Сверхскопление',d:'Галактики в очереди',base:1e13,cps:3.4e9},
+ {id:'filament',n:'Космическая нить',d:'Трубопровод вселенной',base:9.5e13,cps:2.5e10},
+ {id:'wormhole',n:'Червоточина',d:'Шорткат из другого места',base:9e14,cps:1.9e11},
+ {id:'whitehole',n:'Белая дыра',d:'Обратный поток',base:9e15,cps:1.5e12},
+ {id:'universe',n:'Вселенная',d:'Всё в одну точку',base:9e16,cps:1.2e13},
+ {id:'multiverse',n:'Мультивселенная',d:'Соседние миры',base:9e17,cps:1e14},
+ {id:'void',n:'Пустота',d:'Съесть даже ничто',base:9e18,cps:8.5e14}
+];
+
+const UPGRADES=[
+ {id:'c1',n:'Крепкий палец',d:'Клик x2',cost:200,type:'click',mult:2},
+ {id:'c2',n:'Гравитационная перчатка',d:'Клик x2',cost:5000,type:'click',mult:2},
+ {id:'c3',n:'Приливная волна',d:'Клик x3',cost:1.5e5,type:'click',mult:3},
+ {id:'c4',n:'Разрыв пространства',d:'Клик x3',cost:8e6,type:'click',mult:3},
+ {id:'c5',n:'Касание сингулярности',d:'Клик x5',cost:6e8,type:'click',mult:5},
+ {id:'c6',n:'Рука бога',d:'Клик x5',cost:5e10,type:'click',mult:5},
+ {id:'g1',n:'Горизонт событий',d:'Весь доход +10%',cost:2e4,type:'global',mult:1.1},
+ {id:'g2',n:'Аккреционный диск',d:'Весь доход +15%',cost:6e5,type:'global',mult:1.15},
+ {id:'g3',n:'Излучение Хокинга',d:'Весь доход +20%',cost:3e7,type:'global',mult:1.2},
+ {id:'g4',n:'Тёмная материя',d:'Весь доход +25%',cost:2e9,type:'global',mult:1.25},
+ {id:'g5',n:'Тёмная энергия',d:'Весь доход +30%',cost:1.5e11,type:'global',mult:1.3},
+ {id:'g6',n:'Квантовая пена',d:'Весь доход +40%',cost:1e13,type:'global',mult:1.4},
+ {id:'b1',n:'Пылесос пыли',d:'Пылинки x2',cost:1500,type:'bld',target:'dust',mult:2},
+ {id:'b2',n:'Ледокол',d:'Кометы x2',cost:1.2e4,type:'bld',target:'comet',mult:2},
+ {id:'b3',n:'Орбитальный разрыв',d:'Луны x2',cost:9e4,type:'bld',target:'moon',mult:2},
+ {id:'b4',n:'Планетарный каннибализм',d:'Планеты x2',cost:6.5e5,type:'bld',target:'planet',mult:2},
+ {id:'b5',n:'Газовая воронка',d:'Газовые гиганты x2',cost:4.8e6,type:'bld',target:'gasgiant',mult:2},
+ {id:'b6',n:'Звёздный пожиратель',d:'Звёзды x2',cost:3.6e7,type:'bld',target:'star',mult:2},
+ {id:'b7',n:'Парный танец',d:'Двойные звёзды x2',cost:2.8e8,type:'bld',target:'binary',mult:2},
+ {id:'b8',n:'Космический ветер',d:'Туманности x2',cost:2.2e9,type:'bld',target:'nebula',mult:2},
+ {id:'b9',n:'Вихрь скоплений',d:'Скопления x2',cost:1.8e10,type:'bld',target:'cluster',mult:2},
+ {id:'b10',n:'Маяк пульсара',d:'Пульсары x2',cost:1.5e11,type:'bld',target:'pulsar',mult:2},
+ {id:'b11',n:'Магнитный шторм',d:'Магнетары x2',cost:1.3e12,type:'bld',target:'magnetar',mult:2},
+ {id:'b12',n:'Квазарный поток',d:'Квазары x2',cost:1.2e13,type:'bld',target:'quasar',mult:2},
+ {id:'b13',n:'Галактический прилив',d:'Галактики x2',cost:1.1e14,type:'bld',target:'galaxy',mult:2},
+ {id:'b14',n:'Сверхпоток',d:'Сверхскопления x2',cost:1e15,type:'bld',target:'supercl',mult:2},
+ {id:'b15',n:'Нитевой резонанс',d:'Нити x2',cost:9.5e15,type:'bld',target:'filament',mult:2},
+ {id:'b16',n:'Двойной тоннель',d:'Червоточины x2',cost:9e16,type:'bld',target:'wormhole',mult:2},
+ {id:'o1',n:'Офлайн-пиршество',d:'Офлайн-доход 8ч вместо 4ч',cost:4e6,type:'offline',mult:2},
+ {id:'k1',n:'Критический клик',d:'10% шанс клика x10',cost:3e5,type:'crit'},
+ {id:'k2',n:'Золотая масса',d:'Случайные бонусы падают чаще',cost:2e7,type:'golden'}
+];
+
+const ACHIEVEMENTS=[
+ {id:'a1',n:'Первый глоток',d:'Набери 100',check:s=>s.total>=100},
+ {id:'a2',n:'Тысячник',d:'Набери 1 тыс',check:s=>s.total>=1e3},
+ {id:'a3',n:'Миллионер',d:'Набери 1 млн',check:s=>s.total>=1e6},
+ {id:'a4',n:'Миллиардер',d:'Набери 1 млрд',check:s=>s.total>=1e9},
+ {id:'a5',n:'Триллион близко',d:'Набери 100 млрд',check:s=>s.total>=1e11},
+ {id:'a6',n:'ТРИЛЛИОН',d:'Набери 1 трлн',check:s=>s.total>=1e12},
+ {id:'a7',n:'Кликер',d:'1000 кликов',check:s=>s.clicks>=1000},
+ {id:'a8',n:'Мастер кликов',d:'20000 кликов',check:s=>s.clicks>=20000},
+ {id:'a9',n:'Коллекционер',d:'50 построек всего',check:s=>totalBuildings(s)>=50},
+ {id:'a10',n:'Империя',d:'500 построек всего',check:s=>totalBuildings(s)>=500},
+ {id:'a11',n:'Первая сингулярность',d:'Сделай престиж',check:s=>s.prestige>=1},
+ {id:'a12',n:'Тройная сингулярность',d:'Три престижа',check:s=>s.prestige>=3},
+ {id:'a13',n:'Усиленный',d:'Купи 15 усилений',check:s=>s.upg.length>=15},
+ {id:'a14',n:'Всё и сразу',d:'Купи 30 усилений',check:s=>s.upg.length>=30},
+ {id:'a15',n:'Старожил',d:'Играй суммарно 7 дней',check:s=>s.playtime>=7*86400},
+ {id:'a16',n:'Месяц в бездне',d:'Играй суммарно 30 дней',check:s=>s.playtime>=30*86400}
+];
+
+// каждая достижение даёт +1% к доходу
+const ACH_BONUS=0.01;
+// престиж: множитель = 1 + 0.25 * число сингулярностей, нужна масса 5e9 за забег
+const PRESTIGE_NEED=5e9;
+const PRESTIGE_BONUS=0.25;
+const OFFLINE_BASE=4*3600;
+</script>
